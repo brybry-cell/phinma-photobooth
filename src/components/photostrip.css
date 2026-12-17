@@ -1,6 +1,66 @@
-.photostrip-frame{position:relative;width:min(100%,310px);aspect-ratio:334.3/990.5;overflow:hidden;background:#35b9e9;flex:0 0 auto;box-shadow:0 12px 30px #172b4129}
-.photostrip-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
-.photostrip-photo-slot{position:absolute;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ffd822;border-radius:2.2%}
-.photostrip-photo-slot.has-photo{background:#fff}
-.photostrip-photo-slot>img{display:block;width:100%;height:100%;object-fit:cover}
-.empty-slot-label{color:#735300a6;font-size:clamp(7px,1.1vw,11px);font-weight:800;letter-spacing:.12em}
+
+.photostrip-frame {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 330 / 972;
+  overflow: hidden;
+  background: #35b9e9;
+  flex: 0 0 auto;
+  box-shadow: 0 12px 30px #172b4129;
+  isolation: isolate;
+}
+
+/* Background layer */
+.photostrip-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Captured photos layer */
+.photostrip-photo-slot {
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffd822;
+  border-radius: 0;
+  z-index: 2;
+}
+
+.photostrip-photo-slot.has-photo {
+  background: #fff;
+}
+
+.photostrip-photo-slot > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Empty photo labels */
+.empty-slot-label {
+  color: #735300a6;
+  font-size: clamp(7px, 1.1vw, 11px);
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+/* Top layer: Memes and characters */
+.photostrip-memes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
